@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хохломская роспись | Сравнение</title>
+    <style>
+        @font-face {
+            font-family: 'Alegreya SC';
+            src: url('AlegreyaSC-Regular.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Alegreya SC';
+            src: url('AlegreyaSC-Bold.ttf') format('truetype');
+            font-weight: bold;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Alegreya SC', 'Georgia', 'Times New Roman', serif;
+            background-color: #F3E9DC;
+            color: #1A1A1A;
+            line-height: 1.6;
+            padding: 30px 20px 50px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            margin-left: calc(50% + 7px - 500px);
+        }
+
+        .menu-wrapper {
+            background-color: #C9A227;
+            border-radius: 16px;
+            padding: 18px 24px;
+            margin-bottom: 35px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            flex: 1;
+            text-align: center;
+        }
+
+        nav ul li a {
+            display: block;
+            text-decoration: none;
+            font-family: 'Alegreya SC', 'Georgia', 'Times New Roman', serif;
+            font-weight: bold;
+            font-size: 1rem;
+            color: #1A1A1A;
+            background-color: #E8DCC0;
+            padding: 10px 12px;
+            border-radius: 12px;
+            transition: background-color 0.25s ease;
+            letter-spacing: 0.3px;
+        }
+
+        nav ul li a:hover {
+            background-color: #D4BC8C;
+        }
+
+        nav ul li a.active {
+            background-color: #FFF5E6;
+            color: #1A1A1A;
+            cursor: default;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.06), 0 0 0 2px #D4BC8C;
+            pointer-events: none;
+        }
+
+        .comparison-title {
+            text-align: center;
+            margin: 20px 0 35px 0;
+        }
+
+        .comparison-title h1 {
+            font-family: 'Alegreya SC', 'Georgia', 'Times New Roman', serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #1A1A1A;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            position: relative;
+        }
+
+
+        .comparison-grid {
+            position: relative;
+        }
+        
+        .comparison-grid::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #C9A227;
+            transform: translateX(-50%);
+        }
+
+        .comparison-item {
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .comparison-item h2 {
+            font-family: 'Alegreya SC', 'Georgia', 'Times New Roman', serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #1A1A1A;
+            letter-spacing: 0.5px;
+            text-align: center;
+            margin: 0;
+            line-height: 1.3;
+            text-shadow: 1px 1px 0 rgba(0,0,0,0.05);
+        }
+
+        .comparison-item .desc-text {
+            font-family: 'Alegreya SC', 'Georgia', 'Times New Roman', serif;
+            font-size: 1.05rem;
+            line-height: 1.65;
+            color: #2C2C2C;
+        }
+
+        .comparison-item .desc-text p {
+            margin-bottom: 16px;
+            text-indent: 24px;
+        }
+
+        .comparison-item .desc-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .image-wrapper {
+            margin-top: 8px;
+            background: transparent;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-wrapper img {
+            max-width: 66.666%;
+            height: auto;
+            display: block;
+            border-radius: 0;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            object-fit: cover;
+        }
+
+        .image-wrapper img:hover {
+            transform: scale(1.01);
+            box-shadow: 0 18px 32px rgba(0, 0, 0, 0.25);
+        }
+
+        /* ВИКТОРИНА */
+        .quiz-section {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 2px solid #C9A227;
+        }
+
+        .quiz-title {
+            text-align: center;
+            font-family: 'Alegreya SC', 'Georgia', 'Times New Roman', serif;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1A1A1A;
+            margin-bottom: 35px;
+            letter-spacing: 0.5px;
+        }
+
+        .quiz-card {
+            background-color: #FFFBF0;
+            border-radius: 24px;
+            padding: 24px 28px;
+            margin-bottom: 32px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+            transition: all 0.2s;
+        }
+
+        .question-text {
+            font-family: 'Alegreya SC', 'Georgia', 'Times New Roman', serif;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2C2418;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 0;
+        }
+
+        .option-btn {
+            font-family: 'Alegreya SC', 'Georgia', 'Times New Roman', serif;
+            background-color: #E8DCC0;
+            border: none;
+            padding: 10px 22px;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #1A1A1A;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .option-btn:hover {
+            background-color: #D4BC8C;
+            transform: translateY(-2px);
+        }
+
+        .option-correct {
+            background-color: #2C7A47 !important;
+            color: white !important;
+            box-shadow: 0 2px 8px rgba(44, 122, 71, 0.4);
+        }
+
+        .option-wrong {
+            background-color: #B23C1C !important;
+            color: white !important;
+            box-shadow: 0 2px 8px rgba(178, 60, 28, 0.4);
+        }
+
+        .feedback {
+            font-family: 'Alegreya SC', 'Georgia', 'Times New Roman', serif;
+            margin-top: 16px;
+            font-size: 0.95rem;
+            padding: 12px 18px;
+            border-radius: 16px;
+            background-color: #F3E9DC;
+            width: 100%;
+            box-sizing: border-box;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback span {
+            display: block;
+        }
+
+        .reset-quiz {
+            display: block;
+            margin: 20px auto 10px auto;
+            background-color: #C9A227;
+            border: none;
+            font-family: 'Alegreya SC', 'Georgia', 'Times New Roman', serif;
+            font-size: 1rem;
+            font-weight: bold;
+            padding: 10px 28px;
+            border-radius: 40px;
+            cursor: pointer;
+            color: #1A1A1A;
+            transition: 0.2s;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .reset-quiz:hover {
+            background-color: #B08A1F;
+            transform: scale(0.98);
+        }
+
+        @media (max-width: 1050px) {
+            /* На небольших экранах отменяем костыль, чтобы не ломался адаптив */
+            .container {
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
+        @media (max-width: 750px) {
+            body {
+                padding: 20px 16px 40px;
+            }
+            .menu-wrapper {
+                padding: 14px 18px;
+                margin-bottom: 30px;
+            }
+            nav ul {
+                gap: 8px;
+            }
+            nav ul li a {
+                font-size: 0.85rem;
+                padding: 8px 6px;
+            }
+            .comparison-title h1 {
+                font-size: 1.9rem;
+            }
+            .comparison-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+            .comparison-grid::before {
+                display: none;
+            }
+            .comparison-item h2 {
+                font-size: 1.6rem;
+            }
+            .comparison-item .desc-text {
+                font-size: 0.98rem;
+            }
+            .image-wrapper img {
+                max-width: 80%;
+            }
+            .quiz-card {
+                padding: 18px;
+            }
+            .question-text {
+                font-size: 1.1rem;
+            }
+            .option-btn {
+                padding: 7px 16px;
+                font-size: 0.85rem;
+            }
+            .quiz-title {
+                font-size: 1.5rem;
+            }
+            .feedback {
+                padding: 10px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="menu-wrapper">
+        <nav>
+            <ul>
+                <li><a href="history.html">История</a></li>
+                <li><a href="colors.html">Цвета</a></li>
+                <li><a href="index.html">Роспись</a></li>
+                <li><a href="gallery.html">Галерея</a></li>
+                <li><a href="comparison.html" class="active">Сравнение</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- ТОЧНО ТАКОЙ ЖЕ ЗАГОЛОВОК КАК В ГАЛЕРЕЕ -->
+    <div class="comparison-title">
+        <h1>Сравнение видов росписи</h1>
+    </div>
+
+    <!-- СЕТКА КАК В ГАЛЕРЕЕ, НО ДЛЯ 2 ЭЛЕМЕНТОВ -->
+    <div class="comparison-grid">
+        <div class="comparison-item">
+            <h2>Верховая роспись</h2>
+            <div class="desc-text">
+                <p>Узор наносится поверх золотистого фона. Основное внимание уделяется ярким элементам орнамента, которые выделяются на светлой поверхности.</p>
+            </div>
+            <div class="image-wrapper">
+                <img src="5.jpg" alt="Золотой узор хохломы — традиционная роспись с ягодами и травами">
+            </div>
+        </div>
+
+        <div class="comparison-item">
+            <h2>Фоновая роспись</h2>
+            <div class="desc-text">
+                <p>Сначала создаётся тёмный фон, после чего элементы узора остаются золотыми. Такой способ делает изображение более контрастным.</p>
+            </div>
+            <div class="image-wrapper">
+                <img src="6.jpg" alt="Символика хохломской росписи — ягоды, листья, чёрный фон и золото">
+            </div>
+        </div>
+    </div>
+
+    <div class="quiz-section">
+        <div class="quiz-title">Викторина</div>
+        
+        <div class="quiz-card" data-quiz="0">
+            <div class="question-text">1. Какой вид росписи наносится поверх золотистого фона?</div>
+            <div class="options">
+                <button class="option-btn" data-opt="0">Верховая роспись</button>
+                <button class="option-btn" data-opt="1">Фоновая роспись</button>
+                <button class="option-btn" data-opt="2">Травяной орнамент</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-card" data-quiz="1">
+            <div class="question-text">2. Что отличает фоновую роспись от верховой?</div>
+            <div class="options">
+                <button class="option-btn" data-opt="0">Сначала создаётся тёмный фон, а узор остаётся золотым</button>
+                <button class="option-btn" data-opt="1">Рисунок всегда выполняется только красным и чёрным</button>
+                <button class="option-btn" data-opt="2">Используются только геометрические фигуры</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-card" data-quiz="2">
+            <div class="question-text">3. Благодаря чему фоновая роспись выглядит более контрастной?</div>
+            <div class="options">
+                <button class="option-btn" data-opt="0">Из-за отсутствия растительных мотивов</button>
+                <button class="option-btn" data-opt="1">Из-за сочетания ярких красок на белом фоне</button>
+                <button class="option-btn" data-opt="2">Из-за тёмного фона, на котором золотые элементы выделяются особенно ярко</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <button class="reset-quiz" id="resetQuizBtn">Сбросить викторину</button>
+    </div>
+</div>
+
+<script>
+    const quizData = [
+        { correct: 0, textCorrect: 'Верно! Верховая роспись действительно наносится поверх золотистого фона, а узор создаётся яркими мазками.' },
+        { correct: 0, textCorrect: 'Правильно! Фоновая роспись начинается с создания тёмного фона, затем золотом прописываются детали.' },
+        { correct: 2, textCorrect: 'Отлично! Тёмный фон делает золотые узоры максимально контрастными и выразительными.' }
+    ];
+
+    const wrongMessages = [
+        'Неверно. Верховая роспись — это когда узор идёт по золотистому фону. Попробуйте ещё раз.',
+        'Ошибка. Внимательнее: в фоновой росписи сначала создаётся тёмный фон, а узор остаётся золотым.',
+        'Нет. Контрастность фоновой росписи достигается именно за счёт тёмного фона и сияющего золота.'
+    ];
+
+    let answered = [false, false, false];
+
+    function resetQuiz() {
+        for (let i = 0; i < 3; i++) {
+            answered[i] = false;
+            const card = document.querySelector(`.quiz-card[data-quiz="${i}"]`);
+            if (!card) continue;
+            const buttons = card.querySelectorAll('.option-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('option-correct', 'option-wrong');
+                btn.style.pointerEvents = 'auto';
+            });
+            const feedbackDiv = card.querySelector('.feedback');
+            if (feedbackDiv) {
+                feedbackDiv.innerHTML = '';
+                feedbackDiv.classList.remove('show');
+            }
+        }
+    }
+
+    function handleOptionClick(event) {
+        const button = event.currentTarget;
+        const quizCard = button.closest('.quiz-card');
+        if (!quizCard) return;
+        const quizIndex = parseInt(quizCard.getAttribute('data-quiz'), 10);
+        
+        if (answered[quizIndex]) return;
+        
+        const selectedValue = parseInt(button.getAttribute('data-opt'), 10);
+        const isCorrect = (selectedValue === quizData[quizIndex].correct);
+        
+        const allOptions = quizCard.querySelectorAll('.option-btn');
+        
+        let correctButton = null;
+        allOptions.forEach(btn => {
+            const optVal = parseInt(btn.getAttribute('data-opt'), 10);
+            if (optVal === quizData[quizIndex].correct) {
+                correctButton = btn;
+            }
+        });
+        
+        const feedbackDiv = quizCard.querySelector('.feedback');
+        
+        if (isCorrect) {
+            button.classList.add('option-correct');
+            allOptions.forEach(btn => {
+                btn.style.pointerEvents = 'none';
+            });
+            feedbackDiv.innerHTML = `<span style="color:#2C7A47;">✓ ${quizData[quizIndex].textCorrect}</span>`;
+            feedbackDiv.classList.add('show');
+        } else {
+            button.classList.add('option-wrong');
+            if (correctButton) {
+                correctButton.classList.add('option-correct');
+            }
+            allOptions.forEach(btn => {
+                btn.style.pointerEvents = 'none';
+            });
+            feedbackDiv.innerHTML = `<span style="color:#B23C1C;">✗ ${wrongMessages[quizIndex]}</span>`;
+            feedbackDiv.classList.add('show');
+        }
+        
+        answered[quizIndex] = true;
+    }
+    
+    function initQuiz() {
+        const allOptionButtons = document.querySelectorAll('.option-btn');
+        allOptionButtons.forEach(btn => {
+            btn.removeEventListener('click', handleOptionClick);
+            btn.addEventListener('click', handleOptionClick);
+        });
+        
+        const resetBtn = document.getElementById('resetQuizBtn');
+        if (resetBtn) {
+            // Избавляемся от дублирования обработчиков
+            const newResetBtn = resetBtn.cloneNode(true);
+            resetBtn.parentNode.replaceChild(newResetBtn, resetBtn);
+            newResetBtn.addEventListener('click', () => {
+                resetQuiz();
+                const allBtns = document.querySelectorAll('.option-btn');
+                allBtns.forEach(btn => {
+                    btn.style.pointerEvents = 'auto';
+                });
+            });
+        }
+    }
+    
+    document.addEventListener('DOMContentLoaded', initQuiz);
+</script>
+</body>
+</html>

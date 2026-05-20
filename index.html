@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хохломская роспись | Главная</title>
+    <style>
+        @font-face {
+            font-family: 'Alegreya SC';
+            src: url('AlegreyaSC-Regular.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Alegreya SC';
+            src: url('AlegreyaSC-Bold.ttf') format('truetype');
+            font-weight: bold;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Alegreya SC', 'Georgia', 'Times New Roman', serif;
+            background-color: #F3E9DC;
+            color: #1A1A1A;
+            line-height: 1.6;
+            padding: 30px 20px 50px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .menu-wrapper {
+            background-color: #C9A227;
+            border-radius: 16px;
+            padding: 18px 24px;
+            margin-bottom: 35px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            flex: 1;
+            text-align: center;
+        }
+
+        nav ul li a {
+            display: block;
+            text-decoration: none;
+            font-family: 'Alegreya SC', 'Georgia', 'Times New Roman', serif;
+            font-weight: bold;
+            font-size: 1rem;
+            color: #1A1A1A;
+            background-color: #E8DCC0;
+            padding: 10px 12px;
+            border-radius: 12px;
+            transition: background-color 0.25s ease;
+            letter-spacing: 0.3px;
+        }
+
+        nav ul li a:hover {
+            background-color: #D4BC8C;
+        }
+
+        nav ul li a.active {
+            background-color: #FFF5E6;
+            color: #1A1A1A;
+            cursor: default;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.06), 0 0 0 2px #D4BC8C;
+            pointer-events: none;
+        }
+
+        .title-block {
+            text-align: center;
+            margin: 20px 0 35px 0;
+        }
+
+        .title-block h1 {
+            font-family: 'Alegreya SC', 'Georgia', 'Times New Roman', serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #1A1A1A;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        .content-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 45px;
+            flex-wrap: wrap;
+        }
+
+        .text-content {
+            flex: 1;
+            min-width: 220px;
+            background: transparent;
+            padding: 0;
+        }
+
+        .text-content p {
+            font-family: 'Alegreya SC', 'Georgia', 'Times New Roman', serif;
+            margin-bottom: 22px;
+            text-indent: 28px;
+            font-size: 1.12rem;
+            line-height: 1.7;
+        }
+
+        .image-block {
+            flex: 0 0 300px;
+            background: transparent;
+            padding: 0;
+            text-align: center;
+        }
+
+        .image-block img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 0;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s;
+        }
+
+        .image-block img:hover {
+            transform: scale(1.01);
+        }
+
+        @media (max-width: 750px) {
+            body {
+                padding: 20px 16px 40px;
+            }
+            .menu-wrapper {
+                padding: 14px 18px;
+            }
+            nav ul {
+                gap: 8px;
+            }
+            nav ul li a {
+                font-size: 0.85rem;
+                padding: 8px 6px;
+            }
+            .title-block h1 {
+                font-size: 1.9rem;
+            }
+            .content-row {
+                gap: 28px;
+                flex-direction: column;
+            }
+            .image-block {
+                flex: 0 0 auto;
+                width: 100%;
+                max-width: 320px;
+                margin: 0 auto;
+            }
+            .text-content p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="menu-wrapper">
+        <nav>
+            <ul>
+                <li><a href="history.html">История</a></li>
+                <li><a href="colors.html">Цвета</a></li>
+                <li><a href="index.html" class="active">Роспись</a></li>
+                <li><a href="gallery.html">Галерея</a></li>
+                <li><a href="comparison.html">Сравнение</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="title-block">
+        <h1>Хохломская роспись</h1>
+    </div>
+
+    <div class="content-row">
+        <div class="text-content">
+            <p>Хохломская роспись — это традиционный русский художественный промысел, отличающийся яркими декоративными узорами и узнаваемой цветовой гаммой. Для неё характерно сочетание тёплых оттенков красного, чёрного и золотого, а также растительные мотивы: ягоды, листья, травы и завитки.</p>
+            <p>Роспись применяется для украшения деревянных изделий — посуды, предметов интерьера и сувениров. Благодаря выразительным орнаментам и гармоничному сочетанию цветов хохлома создаёт ощущение тепла, уюта и связи с народными традициями. Сегодня она остаётся важной частью декоративно‑прикладного искусства и продолжает привлекать внимание своей самобытностью и эстетикой.</p>
+        </div>
+        <div class="image-block">
+            <img src="1.png" alt="Пример хохломской росписи">
+        </div>
+    </div>
+</div>
+</body>
+</html>
